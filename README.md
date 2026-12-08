@@ -1,16 +1,12 @@
 # Computer Networks Laboratory Manual
 
-This repository contains the complete laboratory manual for Computer Networks experiments 1-4, along with all the Python program files needed to execute the experiments.
+This repository contains the laboratory manual for Computer Networks experiments 1-2, along with the Python program files needed to execute the experiments.
 
 ## 📁 Contents
 
-- **Computer Networks Lab Manual.md** - Complete laboratory manual with detailed instructions for all 4 experiments
+- **Computer Networks Lab Manual.md** - Laboratory manual with detailed instructions for experiments 1-2
 - **dns_server.py** - DNS Server program (Experiment 2)
 - **dns_client.py** - DNS Client program (Experiment 2)
-- **udp_server.py** - UDP Server program (Experiment 3)
-- **udp_client.py** - UDP Client program (Experiment 3)
-- **tcp_server.py** - TCP File Server program (Experiment 4)
-- **tcp_client.py** - TCP File Client program (Experiment 4)
 
 ## 🧪 Experiments Overview
 
@@ -23,16 +19,6 @@ This repository contains the complete laboratory manual for Computer Networks ex
 - Develop TCP socket-based DNS resolver
 - Server resolves domain names to IP addresses
 - Client sends queries and displays results
-
-### Experiment 3: UDP Client-Server Application
-- Develop connectionless UDP socket application
-- Simulate real-time communication (like online gaming)
-- Message exchange between client and server
-
-### Experiment 4: TCP File Transfer Application
-- Develop reliable TCP-based file transfer
-- Transfer files between client and server
-- Verify received files
 
 ## 🚀 How to Use
 
@@ -48,19 +34,6 @@ This repository contains the complete laboratory manual for Computer Networks ex
 2. In the first window, run: `python dns_server.py`
 3. In the second window, run: `python dns_client.py`
 4. Enter a domain name when prompted
-
-#### Experiment 3: UDP Client-Server
-1. Open two Command Prompt windows
-2. In the first window, run: `python udp_server.py`
-3. In the second window, run: `python udp_client.py`
-4. Enter messages to exchange with the server
-
-#### Experiment 4: TCP File Transfer
-1. Open two Command Prompt windows
-2. In the first window, run: `python tcp_server.py`
-3. In the second window, run: `python tcp_client.py`
-4. Enter the file path when prompted
-5. Check the `received_files` folder for the transferred file
 
 ## 📝 Notes
 
