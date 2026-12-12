@@ -1,12 +1,14 @@
 # Computer Networks Laboratory Manual
 
-This repository contains the laboratory manual for Computer Networks experiments 1-2, along with the Python program files needed to execute the experiments.
+This repository contains the laboratory manual and Python programs for Computer Networks experiments.
 
 ## 📁 Contents
 
 - **Computer Networks Lab Manual.md** - Laboratory manual with detailed instructions for experiments 1-2
 - **dns_server.py** - DNS Server program (Experiment 2)
 - **dns_client.py** - DNS Client program (Experiment 2)
+- **udp_server.py** - UDP Server program (Experiment 3)
+- **udp_client.py** - UDP Client program (Experiment 3)
 
 ## 🧪 Experiments Overview
 
@@ -49,3 +51,10 @@ This laboratory manual is for educational purposes.
 ## 👨‍💻 Author
 
 Created for Computer Networks Laboratory Course
+
+### Experiment 3: UDP Client-Server Application
+- Exchange messages using connectionless UDP datagrams.
+- The server listens on `127.0.0.1:12345` and replies to each client message.
+- The client sends messages until you enter `exit`.
+
+To run Experiment 3, open two Command Prompt windows in the repository folder. Run `python udp_server.py` in the first, then `python udp_client.py` in the second. Enter messages in the client and use `exit` to close it. Stop the server with `Ctrl+C`.
