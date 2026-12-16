@@ -76,7 +76,7 @@ server_socket = socket.socket(
 
 # Server IP address and port number
 HOST = "127.0.0.1"
-PORT = 5000
+PORT = 5000415
 
 # Bind socket to address
 server_socket.bind((HOST, PORT))
@@ -127,7 +127,7 @@ import socket
 
 # Server IP address and port number
 HOST = "127.0.0.1"
-PORT = 5000
+PORT = 5000415
 
 # Create a TCP socket
 client_socket = socket.socket(
