@@ -5,8 +5,10 @@ BUFFER_SIZE = 1024
 
 def main():
     print("UDP Client Started")
-    print("NADIIR HUSSAIN")
-    print("25MVCSER0415")
+    print("=" * 40)
+    print("Name: NADIIR HUSSAIN")
+    print("Roll No: 25MVCSER0415")
+    print("=" * 40)
 
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as client_socket:
         while True:

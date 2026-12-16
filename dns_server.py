@@ -18,8 +18,10 @@ server_socket.listen(5)
 
 print("DNS Server is running...")
 print("Waiting for client connection...")
-print("NADIIR HUSSAIN")
-print("25MVCSER0415")
+print("=" * 40)
+print("Name: NADIIR HUSSAIN")
+print("Roll No: 25MVCSER0415")
+print("=" * 40)
 
 while True:
     # Accept client connection

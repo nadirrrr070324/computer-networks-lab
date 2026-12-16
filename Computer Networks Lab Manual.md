@@ -86,8 +86,10 @@ server_socket.listen(5)
 
 print("DNS Server is running...")
 print("Waiting for client connection...")
-print("NADIIR HUSSAIN")
-print("25MVCSER0415")
+print("=" * 40)
+print("Name: NADIIR HUSSAIN")
+print("Roll No: 25MVCSER0415")
+print("=" * 40)
 
 while True:
     # Accept client connection
@@ -153,8 +155,10 @@ try:
     # Display result
     print("\nDNS Resolution Result:")
     print(response)
-    print("NADIIR HUSSAIN")
-    print("25MVCSER0415")
+    print("=" * 40)
+    print("Name: NADIIR HUSSAIN")
+    print("Roll No: 25MVCSER0415")
+    print("=" * 40)
 
 except ConnectionRefusedError:
     print("Error: DNS server is not running.")
@@ -184,8 +188,10 @@ finally:
 ```
 DNS Server is running...
 Waiting for client connection...
-NADIIR HUSSAIN
-25MVCSER0415
+========================================
+Name: NADIIR HUSSAIN
+Roll No: 25MVCSER0415
+========================================
 Connected to: ('127.0.0.1', 54321)
 Received domain: www.google.com
 Response sent: IP Address(es): <resolved IPv4 address>
@@ -197,8 +203,10 @@ Enter domain name: www.google.com
 
 DNS Resolution Result:
 IP Address(es): <resolved IPv4 address>
-NADIIR HUSSAIN
-25MVCSER0415
+========================================
+Name: NADIIR HUSSAIN
+Roll No: 25MVCSER0415
+========================================
 ```
 
 The actual IP address can differ depending on DNS responses, location and time. The sample above uses a placeholder rather than a fixed address.

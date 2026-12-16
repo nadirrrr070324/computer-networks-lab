@@ -9,8 +9,10 @@ def main():
         server_socket.bind((HOST, PORT))
         print(f"UDP Server is running on {HOST}:{PORT}...", flush=True)
         print("Waiting for client messages...", flush=True)
-        print("NADIIR HUSSAIN")
-        print("25MVCSER0415")
+        print("=" * 40)
+        print("Name: NADIIR HUSSAIN")
+        print("Roll No: 25MVCSER0415")
+        print("=" * 40)
 
         while True:
             message, client_address = server_socket.recvfrom(BUFFER_SIZE)

@@ -26,8 +26,10 @@ try:
     # Display result
     print("\nDNS Resolution Result:")
     print(response)
-    print("NADIIR HUSSAIN")
-    print("25MVCSER0415")
+    print("=" * 40)
+    print("Name: NADIIR HUSSAIN")
+    print("Roll No: 25MVCSER0415")
+    print("=" * 40)
 
 except ConnectionRefusedError:
     print("Error: DNS server is not running.")
