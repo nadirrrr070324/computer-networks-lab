@@ -2,7 +2,7 @@ import socket
 
 # Server IP address and port number
 HOST = "127.0.0.1"
-PORT = 5000415
+PORT = 50415
 
 # Create a TCP socket
 client_socket = socket.socket(
@@ -26,6 +26,8 @@ try:
     # Display result
     print("\nDNS Resolution Result:")
     print(response)
+    print("NADIIR HUSSAIN")
+    print("25MVCSER0415")
 
 except ConnectionRefusedError:
     print("Error: DNS server is not running.")

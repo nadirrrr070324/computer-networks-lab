@@ -1,6 +1,6 @@
 import socket
 HOST = "127.0.0.1"
-PORT = 5000415
+PORT = 50415
 BUFFER_SIZE = 1024
 
 def main():
@@ -9,6 +9,8 @@ def main():
         server_socket.bind((HOST, PORT))
         print(f"UDP Server is running on {HOST}:{PORT}...", flush=True)
         print("Waiting for client messages...", flush=True)
+        print("NADIIR HUSSAIN")
+        print("25MVCSER0415")
 
         while True:
             message, client_address = server_socket.recvfrom(BUFFER_SIZE)

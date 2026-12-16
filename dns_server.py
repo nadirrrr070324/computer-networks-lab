@@ -8,7 +8,7 @@ server_socket = socket.socket(
 
 # Server IP address and port number
 HOST = "127.0.0.1"
-PORT = 5000415
+PORT = 50415
 
 # Bind socket to address
 server_socket.bind((HOST, PORT))
@@ -18,6 +18,8 @@ server_socket.listen(5)
 
 print("DNS Server is running...")
 print("Waiting for client connection...")
+print("NADIIR HUSSAIN")
+print("25MVCSER0415")
 
 while True:
     # Accept client connection
