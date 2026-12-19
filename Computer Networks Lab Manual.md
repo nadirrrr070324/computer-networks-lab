@@ -213,6 +213,153 @@ The actual IP address can differ depending on DNS responses, location and time. 
 
 ---
 
+## EXPERIMENT 3
+
+### Develop a connectionless client-server application using UDP sockets to exchange messages between clients and servers, simulating applications such as online gaming or real-time communication.
+
+### UDP-Based Client–Server Application Using Socket Programming
+
+**Aim:** To develop a connectionless client-server application using UDP sockets to exchange messages between clients and servers, simulating applications such as online gaming or real-time communication.
+
+### Learning Outcomes
+- Understand connectionless communication using UDP.
+- Create UDP client and server sockets using Python.
+- Use `bind()`, `sendto()`, `recvfrom()` and `close()` methods.
+- Exchange messages between a client and a server without establishing a connection.
+
+### Server Algorithm
+1. Start the server program.
+2. Create a UDP socket using `AF_INET` and `SOCK_DGRAM`.
+3. Bind the socket to the IP address `127.0.0.1` and port number `12345`.
+4. Wait for a datagram from a client using `recvfrom()`.
+5. Decode and display the received message and client address.
+6. Prepare a response message and send it to the client using `sendto()`.
+7. Repeat the receive-and-reply process.
+
+### Client Algorithm
+1. Start the client program and create a UDP socket.
+2. Specify the server address and port number.
+3. Read a message from the user.
+4. If the message is `exit`, stop the loop.
+5. Encode and send the message using `sendto()`.
+6. Receive the server's response using `recvfrom()` and display it.
+7. Repeat until the user enters `exit`, then close the socket.
+
+### Program 1 – UDP Server Program
+
+Create a file named `udp_server.py` and type the following program:
+
+```python
+import socket
+
+# Create UDP socket
+server_socket = socket.socket(
+    socket.AF_INET,
+    socket.SOCK_DGRAM
+)
+
+# Server IP address and port
+server_address = ('127.0.0.1', 12345)
+
+# Bind socket to the address
+server_socket.bind(server_address)
+
+print("UDP Server is running...")
+print("Waiting for client messages...")
+
+while True:
+    # Receive message and client address
+    message, client_address = server_socket.recvfrom(1024)
+
+    print("Client:", message.decode())
+    print("Client Address:", client_address)
+
+    # Prepare and send response
+    response = "Message received by UDP Server"
+    server_socket.sendto(response.encode(), client_address)
+```
+
+### Program 2 – UDP Client Program
+
+Create a second file named `udp_client.py` and type the following program:
+
+```python
+import socket
+
+# Create UDP socket
+client_socket = socket.socket(
+    socket.AF_INET,
+    socket.SOCK_DGRAM
+)
+
+# Server address
+server_address = ('127.0.0.1', 12345)
+
+print("UDP Client Started")
+
+while True:
+    message = input("Enter message (exit to quit): ")
+
+    if message.lower() == "exit":
+        break
+
+    # Send message to server
+    client_socket.sendto(message.encode(), server_address)
+
+    # Receive server response
+    response, server = client_socket.recvfrom(1024)
+    print("Server Response:", response.decode())
+
+client_socket.close()
+```
+
+### Explanation of Important Socket Functions
+
+| Function / Term | Purpose |
+|-----------------|---------|
+| `socket.socket()` | Creates a new socket. |
+| `AF_INET` | Specifies IPv4 addressing. |
+| `SOCK_DGRAM` | Specifies datagram communication, which is used by UDP. |
+| `bind()` | Associates the server socket with a local IP address and port. |
+| `sendto()` | Sends a datagram to a specified destination address. |
+| `recvfrom()` | Receives a datagram and returns the sender's address. |
+| `encode()` / `decode()` | Converts between strings and bytes. |
+| `close()` | Closes the socket. |
+
+### Procedure to Execute the Experiment in Windows
+1. Save the server program as `udp_server.py`.
+2. Save the client program as `udp_client.py`.
+3. Open Command Prompt and navigate to the folder using: `cd Desktop\UDP_Experiment`
+4. In the first Command Prompt window, execute: `python udp_server.py`
+5. Open a second Command Prompt window, navigate to the same folder and execute: `python udp_client.py`
+6. Enter a message such as `Hello Server` in the client window.
+7. Observe the received message in the server window and the reply in the client window.
+8. Enter `exit` in the client window to terminate the client.
+
+### Sample Output
+
+**Server Window:**
+```
+UDP Server is running...
+Waiting for client messages...
+Client: Hello Server
+Client Address: ('127.0.0.1', 54321)
+Client: Player 1 moved to position 10, 20
+Client Address: ('127.0.0.1', 54321)
+```
+
+**Client Window:**
+```
+UDP Client Started
+Enter message (exit to quit): Hello Server
+Server Response: Message received by UDP Server
+Enter message (exit to quit): Player 1 moved to position 10, 20
+Server Response: Message received by UDP Server
+Enter message (exit to quit): exit
+```
+
+---
+
 ## EXPERIMENT 4
 
 ### Develop a TCP-based client-server application to transfer text or files reliably between two systems, simulating file sharing within an organization.
