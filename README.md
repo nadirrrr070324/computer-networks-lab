@@ -4,7 +4,7 @@ This repository contains the laboratory manual and Python programs for Computer 
 
 ## 📁 Contents
 
-- **Computer Networks Lab Manual.md** - Laboratory manual with detailed instructions for experiments 1-2
+- **Computer Networks Lab Manual.md** - Laboratory manual with detailed instructions for experiments 1-4
 - **dns_server.py** - DNS Server program (Experiment 2)
 - **dns_client.py** - DNS Client program (Experiment 2)
 - **udp_server.py** - UDP Server program (Experiment 3)
@@ -21,6 +21,16 @@ This repository contains the laboratory manual and Python programs for Computer 
 - Develop TCP socket-based DNS resolver
 - Server resolves domain names to IP addresses
 - Client sends queries and displays results
+
+### Experiment 3: UDP Client-Server Application
+- Exchange messages using connectionless UDP datagrams.
+- The server listens on `127.0.0.1:12345` and replies to each client message.
+- The client sends messages until you enter `exit`.
+
+### Experiment 4: TCP-Based File Transfer Application
+- Transfer text or files reliably between a client and server using TCP sockets.
+- Server listens on port 5001 and saves received files in the `received_files` folder.
+- Client sends file metadata and data in blocks, then displays the server's confirmation.
 
 ## 🚀 How to Use
 
@@ -52,9 +62,8 @@ This laboratory manual is for educational purposes.
 
 Created for Computer Networks Laboratory Course
 
-### Experiment 3: UDP Client-Server Application
-- Exchange messages using connectionless UDP datagrams.
-- The server listens on `127.0.0.1:12345` and replies to each client message.
-- The client sends messages until you enter `exit`.
+### Running Experiment 3 and Experiment 4
 
-To run Experiment 3, open two Command Prompt windows in the repository folder. Run `python udp_server.py` in the first, then `python udp_client.py` in the second. Enter messages in the client and use `exit` to close it. Stop the server with `Ctrl+C`.
+**Experiment 3 (UDP):** Open two Command Prompt windows in the repository folder. Run `python udp_server.py` in the first, then `python udp_client.py` in the second. Enter messages in the client and use `exit` to close it. Stop the server with `Ctrl+C`.
+
+**Experiment 4 (TCP File Transfer):** Open two Command Prompt windows in the repository folder. Run `python tcp_server.py` in the first, then `python tcp_client.py` in the second. Enter the full path of the file to send when prompted. The received file is saved in `received_files`.

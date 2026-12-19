@@ -1,7 +1,7 @@
 # COMPUTER NETWORKS
 # LABORATORY MANUAL
 
-## EXPERIMENTS 1 TO 2
+## EXPERIMENTS 1 TO 4
 
 ---
 
@@ -210,6 +210,208 @@ Roll No: 25MVCSER0415
 ```
 
 The actual IP address can differ depending on DNS responses, location and time. The sample above uses a placeholder rather than a fixed address.
+
+---
+
+## EXPERIMENT 4
+
+### Develop a TCP-based client-server application to transfer text or files reliably between two systems, simulating file sharing within an organization.
+
+### TCP-Based File Transfer Using Socket Programming
+
+**Aim:** To develop a TCP-based client-server application to transfer text or files reliably between two systems, simulating file sharing within an organization.
+
+### Learning Outcomes
+- Understand connection-oriented communication using TCP.
+- Create TCP client and server sockets using Python.
+- Use `bind()`, `listen()`, `accept()`, `connect()`, `sendall()` and `recv()` methods.
+- Transfer a file from a client computer to a server computer and verify the received file.
+
+### Server Algorithm
+1. Create a TCP socket using `AF_INET` and `SOCK_STREAM`.
+2. Bind the socket to the server IP address and port number 5001.
+3. Call `listen()` to wait for client connection requests.
+4. Accept a client connection using `accept()`.
+5. Receive the filename length, filename and file size.
+6. Receive the file data in blocks until the specified number of bytes is received.
+7. Save the received data in the `received_files` folder.
+8. Send a success message to the client and close the client connection.
+9. Continue listening for another client.
+
+### Client Algorithm
+1. Create a TCP socket.
+2. Specify the server IP address and port number.
+3. Connect to the server using `connect()`.
+4. Ask the user to enter the path of the file to transfer.
+5. Send the filename length, filename and file size.
+6. Read the file in blocks and transmit each block using `sendall()`.
+7. Receive and display the server's confirmation message.
+8. Close the socket.
+
+### Program 1 – TCP Server Program
+
+Create a file named `tcp_server.py` and type the following program:
+
+```python
+import socket
+import os
+import struct
+
+HOST = "0.0.0.0"   # Listen on all network interfaces
+PORT = 5001
+SAVE_DIR = "received_files"
+
+os.makedirs(SAVE_DIR, exist_ok=True)
+
+def receive_exact(conn, size):
+    """Receive exactly size bytes or raise an error if connection ends."""
+    data = bytearray()
+    while len(data) < size:
+        chunk = conn.recv(min(4096, size - len(data)))
+        if not chunk:
+            raise ConnectionError("Client disconnected before transfer completed")
+        data.extend(chunk)
+    return bytes(data)
+
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+server.bind((HOST, PORT))
+server.listen(5)
+
+print(f"TCP File Server listening on port {PORT}...")
+
+try:
+    while True:
+        conn, address = server.accept()
+        print("Connected by:", address)
+
+        try:
+            with conn:
+                # Read 2-byte filename length
+                name_length = struct.unpack("!H", receive_exact(conn, 2))[0]
+                if name_length == 0:
+                    raise ValueError("Invalid filename")
+
+                filename = receive_exact(conn, name_length).decode("utf-8")
+                filename = os.path.basename(filename)  # Prevent path traversal
+
+                # Read 8-byte file size
+                file_size = struct.unpack("!Q", receive_exact(conn, 8))[0]
+
+                save_path = os.path.join(SAVE_DIR, filename)
+                remaining = file_size
+
+                with open(save_path, "wb") as file:
+                    while remaining > 0:
+                        chunk = conn.recv(min(4096, remaining))
+                        if not chunk:
+                            raise ConnectionError("Incomplete file received")
+                        file.write(chunk)
+                        remaining -= len(chunk)
+
+                print(f"Received {filename} ({file_size} bytes)")
+                conn.sendall(b"File received successfully")
+        except Exception as error:
+            print("Transfer error:", error)
+
+except KeyboardInterrupt:
+    print("\nServer stopped.")
+finally:
+    server.close()
+```
+
+### Program 2 – TCP Client Program
+
+Create a second file named `tcp_client.py` and type the following program:
+
+```python
+import socket
+import os
+import struct
+
+SERVER_HOST = "127.0.0.1"  # Change to server computer's IPv4 address
+SERVER_PORT = 5001
+
+file_path = input("Enter the full path of the file to send: ").strip().strip('"')
+
+if not os.path.isfile(file_path):
+    print("File not found.")
+    raise SystemExit
+
+filename = os.path.basename(file_path)
+name_bytes = filename.encode("utf-8")
+
+if len(name_bytes) > 65535:
+    print("Filename is too long.")
+    raise SystemExit
+
+file_size = os.path.getsize(file_path)
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client:
+    client.connect((SERVER_HOST, SERVER_PORT))
+    print("Connected to TCP server.")
+
+    # Send filename length, filename and file size
+    client.sendall(struct.pack("!H", len(name_bytes)))
+    client.sendall(name_bytes)
+    client.sendall(struct.pack("!Q", file_size))
+
+    # Send file contents in blocks
+    with open(file_path, "rb") as file:
+        while True:
+            chunk = file.read(4096)
+            if not chunk:
+                break
+            client.sendall(chunk)
+
+    # Receive server confirmation
+    response = client.recv(1024).decode("utf-8")
+    print("Server:", response)
+
+print("File transfer completed.")
+```
+
+### Explanation of Important Socket Functions
+
+| Function / Term | Purpose |
+|-----------------|---------|
+| `SOCK_STREAM` | Creates a TCP stream socket. |
+| `bind()` | Associates the server socket with an IP address and port. |
+| `listen()` | Places the server socket in listening mode. |
+| `accept()` | Accepts an incoming client connection. |
+| `connect()` | Establishes a connection to the server. |
+| `sendall()` | Sends all supplied bytes, continuing until sent or an error occurs. |
+| `recv()` | Receives a portion of the byte stream. |
+| `struct.pack()` / `unpack()` | Encodes and decodes fixed-size numeric fields in the transfer header. |
+| `close()` | Closes the socket. |
+
+### Procedure to Execute in Windows
+1. Copy the server code into `tcp_server.py` and save it.
+2. Copy the client code into `tcp_client.py` and save it.
+3. For testing on one computer, keep `SERVER_HOST` as `127.0.0.1` in the client program.
+4. Open Command Prompt, navigate to the folder and run: `python tcp_server.py`
+5. Open a second Command Prompt window, navigate to the same folder and run: `python tcp_client.py`
+6. When prompted, enter the full path of a file, for example: `C:\Users\Student\Desktop\sample.txt`
+7. Check the server terminal for the received filename and size.
+8. Open the `received_files` folder. The transferred file should be present.
+9. For two-computer testing, change `SERVER_HOST` in the client program to the server computer's IPv4 address and run the server and client on their respective computers.
+
+### Sample Output
+
+**Server Window:**
+```
+TCP File Server listening on port 5001...
+Connected by: ('127.0.0.1', 54321)
+Received sample.txt (1250 bytes)
+```
+
+**Client Window:**
+```
+Enter the full path of the file to send: sample.txt
+Connected to TCP server.
+Server: File received successfully
+File transfer completed.
+```
 
 ---
 
